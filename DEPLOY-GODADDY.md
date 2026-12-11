@@ -28,7 +28,7 @@ This package is a Next.js standalone build for cPanel **Setup Node.js App** (Phu
    - `LEAD_TO_EMAIL` = `hello@nsmtechnologies.com`
    - `SITE_INDEXABLE` = `true`
    - `NEXT_PUBLIC_SITE_URL` = `https://nsmtechnologies.com`
-   - `DATABASE_URL` only if you have Postgres. Leave it unset to run with no database.
+   - `DATABASE_URL` only if you have Postgres. Apply `migrations/002_rate_limits.sql` from the source repository before deployment for shared request limits. Leave it unset to run with no database.
 8. The standalone build already includes production dependencies. If the panel insists on an install, run `npm install --omit=dev` from the app root. You do not need a second `next build` on the server.
 9. Restart the app from the same screen.
 

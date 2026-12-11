@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   }
 
   const ip = clientIp(request.headers.get("x-forwarded-for"));
-  if (rateLimited(ip)) {
+  if (await rateLimited(`lead:${ip}`)) {
     return NextResponse.json({ error: "Please wait a few minutes before sending another request." }, { status: 429 });
   }
 

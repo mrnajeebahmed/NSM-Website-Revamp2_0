@@ -30,7 +30,7 @@ export function clientIp(header: string | null) {
   return first.slice(0, 64);
 }
 
-export function rateLimited(ip: string, limit = PER_IP) {
+function localLimit(ip: string, limit: number) {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((time) => now - time < WINDOW_MS);
   if (recent.length >= limit) {
@@ -40,6 +40,46 @@ export function rateLimited(ip: string, limit = PER_IP) {
   recent.push(now);
   hits.set(ip, recent);
   return false;
+}
+
+let nextCleanup = 0;
+
+export async function rateLimited(key: string, limit = PER_IP) {
+  const db = database();
+  const bucket = createHash("sha256").update(key).digest("hex");
+  if (!db) return localLimit(bucket, limit);
+
+  try {
+    const client = await db.connect();
+    let discard = false;
+    try {
+      await client.query("BEGIN");
+      // Take the lock before the counting statement gets its snapshot.
+      await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", [bucket]);
+      const result = await client.query(
+        `INSERT INTO request_hits (bucket)
+         SELECT $1::text WHERE (
+           SELECT count(*) FROM request_hits
+           WHERE bucket = $1 AND hit_at > statement_timestamp() - $2 * interval '1 millisecond'
+         ) < $3`,
+        [bucket, WINDOW_MS, limit],
+      );
+      if (Date.now() >= nextCleanup) {
+        await client.query("DELETE FROM request_hits WHERE hit_at <= statement_timestamp() - $1 * interval '1 millisecond'", [WINDOW_MS]);
+        nextCleanup = Date.now() + 60000;
+      }
+      await client.query("COMMIT");
+      return result.rowCount === 0;
+    } catch (error) {
+      discard = true;
+      throw error;
+    } finally {
+      client.release(discard);
+    }
+  } catch {
+    console.warn("Shared request limits unavailable. Using local limits.");
+    return localLimit(bucket, limit);
+  }
 }
 
 export function clipContext(value: unknown) {
