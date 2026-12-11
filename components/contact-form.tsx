@@ -6,9 +6,10 @@ import { useSearchParams } from "next/navigation";
 import { useAdvisor } from "@/components/providers";
 import { money } from "@/lib/roi";
 
-const serviceOptions = ["Strategy", "Automation", "Copilots", "Integration", "Product engineering", "Not sure yet"];
+const serviceOptions = ["Strategy", "Automation", "Copilots", "Integration", "Product engineering", "AgentGuard", "Not sure yet"];
 const serviceAliases: Record<string, string> = {
   "ai-strategy": "Strategy",
+  agentguard: "AgentGuard",
   strategy: "Strategy",
   automation: "Automation",
   "workflow-automation": "Automation",

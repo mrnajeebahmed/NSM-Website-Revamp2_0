@@ -32,7 +32,7 @@ export function ServicesIndex() {
                 <article key={service.slug} id={service.anchor} className="rounded-[36px] bg-mist p-6 md:p-8">
                   <div className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-start">
                     <div>
-                      <h3 className="text-[32px] font-medium tracking-tight md:text-[40px]">{service.title}</h3>
+                      <h3 className="text-[clamp(27px,8vw,32px)] font-medium leading-tight tracking-tight lg:text-[40px]">{service.title}</h3>
                       <p className="mt-3 text-[17px] text-black/70">{service.outcome}</p>
                       <p className="mt-3 text-[16px] text-black/70">{service.intro}</p>
                     </div>
@@ -41,7 +41,7 @@ export function ServicesIndex() {
                       <p className="mt-2 text-[16px]">{service.deliverable}</p>
                       <p className="mt-4 text-[14px] text-black/70">{service.timeline}</p>
                       <Link href={`/services/${service.slug}`} className="pill-dark mt-6">
-                        Explore {service.menu}
+                        Explore service<span className="sr-only"> — {service.menu}</span>
                       </Link>
                     </div>
                   </div>
@@ -51,7 +51,7 @@ export function ServicesIndex() {
           </section>
         ))}
         <section className="bg-black py-20 text-white">
-          <div className="site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="site flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <h2 className="section-title max-w-xl">Not sure which capability you need first?</h2>
             <Link href="/assess?tool=recommender" className="pill">
               Answer 3 quick questions

@@ -13,7 +13,7 @@ import { siteIndexable, siteUrl } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const indexable = siteIndexable();
+  const indexable = await siteIndexable();
   return {
     metadataBase: new URL(siteUrl()),
     title: {
@@ -48,7 +48,9 @@ export async function generateMetadata(): Promise<Metadata> {
 function jsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
+    "@id": siteUrl() + "/#organization",
+    logo: siteUrl() + "/brand/mark.svg",
     name: company.name,
     url: siteUrl(),
     email: company.email,
@@ -60,7 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\u003c") }} />
         <a href="#main" className="skip sr-only">
           Skip to content
         </a>

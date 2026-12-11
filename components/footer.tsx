@@ -5,11 +5,11 @@ import { services } from "@/lib/services";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white">
-      <div className="mx-auto grid max-w-site gap-12 px-5 pb-28 pt-16 md:grid-cols-12 md:px-8">
-        <div className="md:col-span-4">
+    <footer className="bg-black text-white [&_a:hover]:underline [&_a]:underline-offset-4">
+      <div className="mx-auto grid max-w-site gap-9 px-5 pb-14 xl:gap-12 pt-16 sm:grid-cols-2 lg:grid-cols-12 md:px-8">
+        <div className="lg:col-span-4">
           <Link href="/" className="inline-flex" aria-label="NSM Technologies home">
-            <Lockup className="h-12 w-auto" />
+            <Lockup tone="white" className="h-12 w-auto" />
           </Link>
           <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-white/70">
             {company.tagline} From first opportunity to production operations, built for growing businesses.
@@ -18,7 +18,7 @@ export function Footer() {
             {company.email}
           </a>
         </div>
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
           <p className="kicker text-white/75">Services</p>
           <ul className="mt-4 space-y-2 text-[16px] text-white/80">
             <li><Link href="/services">All services</Link></li>
@@ -29,7 +29,9 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
+          <p className="kicker text-white/75">Products</p>
+          <Link className="mb-7 mt-4 block text-base" href="/products/agentguard">NSM AgentGuard</Link>
           <p className="kicker text-white/75">Tools</p>
           <ul className="mt-4 space-y-2 text-[16px] text-white/80">
             <li><Link href="/assess?tool=readiness">AI Readiness (oAIRI)</Link></li>
@@ -40,7 +42,7 @@ export function Footer() {
             <li><Link href="/industries">Industries</Link></li>
           </ul>
         </div>
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <p className="kicker text-white/75">Company</p>
           <ul className="mt-4 space-y-2 text-[16px] text-white/80">
             <li><Link href="/about">About NSM</Link></li>

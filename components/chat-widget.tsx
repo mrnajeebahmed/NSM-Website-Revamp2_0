@@ -79,7 +79,7 @@ export function ChatWidget() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeChat();
-        launcher.current?.focus();
+        requestAnimationFrame(() => launcher.current?.focus());
       }
     };
     window.addEventListener("keydown", onKey);
@@ -185,7 +185,7 @@ export function ChatWidget() {
               >
                 New chat
               </button>
-              <button className="rounded-full border border-black/10 px-3 py-1 text-[13px]" onClick={() => { closeChat(); launcher.current?.focus(); }} aria-label="Close chat">
+              <button className="rounded-full border border-black/10 px-3 py-1 text-[13px]" onClick={() => { closeChat(); requestAnimationFrame(() => launcher.current?.focus()); }} aria-label="Close chat">
                 Close
               </button>
             </div>
@@ -199,7 +199,7 @@ export function ChatWidget() {
               ))}
             </div>
           )}
-          <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+          <div data-lenis-prevent ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {messages.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
@@ -265,7 +265,7 @@ export function ChatWidget() {
                 }
               }}
               placeholder="Describe a workflow…"
-              className="min-h-[52px] flex-1 resize-none rounded-2xl border border-black/10 px-3 py-2 text-[15px] text-ink"
+              className="min-h-[52px] min-w-0 flex-1 resize-none rounded-2xl border border-black/10 px-3 py-2 text-[16px] text-ink"
             />
             <button className="pill" type="submit" disabled={busy}>
               Send

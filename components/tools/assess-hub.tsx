@@ -31,7 +31,7 @@ export function AssessHub() {
   function select(next: ToolId) {
     setTool(next);
     router.replace(`/assess?tool=${next}`, { scroll: false });
-    document.getElementById("tool-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("tool-tabs")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   }
 
   const panel = useMemo(() => {
@@ -48,6 +48,20 @@ export function AssessHub() {
           <button
             key={item.id}
             role="tab"
+            tabIndex={tool === item.id ? 0 : -1}
+            onKeyDown={(event) => {
+              const target = {
+                ArrowRight: (index + 1) % tools.length,
+                ArrowLeft: (index + tools.length - 1) % tools.length,
+                Home: 0,
+                End: tools.length - 1,
+              }[event.key];
+              if (target === undefined) return;
+              event.preventDefault();
+              const next = tools[target].id;
+              document.getElementById(`tab-${next}`)?.focus({ preventScroll: true });
+              select(next);
+            }}
             id={`tab-${item.id}`}
             aria-selected={tool === item.id}
             aria-controls={`panel-${item.id}`}

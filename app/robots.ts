@@ -3,8 +3,8 @@ import { siteIndexable, siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export default function robots(): MetadataRoute.Robots {
-  if (!siteIndexable()) {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  if (!(await siteIndexable())) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {

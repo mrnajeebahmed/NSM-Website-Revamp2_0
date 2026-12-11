@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta(
   "/about",
   "About NSM",
-  "NSM Technologies builds practical AI and software for growing businesses.",
+  "Meet NSM Technologies, an AI consulting and software engineering team building workflow automation, AI agents and business integrations for growing companies.",
 );
 
 export default function AboutPage() {
@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About NSM Technologies"
         title="Practical intelligence for ambitious businesses."
-        lede="Enterprise-grade AI shouldn’t be locked behind million-dollar consulting retainers. NSM Technologies was founded to give growing businesses direct access to senior solution architects and AI engineers who care about one metric: measurable operational impact."
+        lede="NSM Technologies is an AI consulting and software engineering company. Our architects and engineers help growing businesses automate workflows, build AI agents and connect them to existing software."
       />
       <section className="bg-white text-ink">
         <div className="site grid items-center gap-8 pt-12 md:grid-cols-2 md:pt-16">

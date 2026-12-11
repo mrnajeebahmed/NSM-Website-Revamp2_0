@@ -48,6 +48,16 @@ export function Header() {
     };
   }, [mobile]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeMenus = () => {
+      setMobile(false);
+      setPanel(null);
+    };
+    desktop.addEventListener("change", closeMenus);
+    return () => desktop.removeEventListener("change", closeMenus);
+  }, []);
+
   function toggle(next: Panel) {
     setPanel((current) => (current === next ? null : next));
   }
@@ -56,16 +66,29 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 text-white transition-[background,backdrop-filter] duration-300 ${mobile ? "bg-black" : scrolled || panel ? "border-b border-white/10 bg-black/70 backdrop-blur-xl" : "bg-gradient-to-b from-black/80 to-transparent"}`}
       onMouseLeave={() => setPanel(null)}
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) {
+          setMobile(false);
+          setPanel(null);
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setMobile(false);
+          setPanel(null);
+        }
+      }}
     >
       <div className="mx-auto flex h-[72px] max-w-site items-center justify-between gap-4 px-5 md:h-20 md:px-8">
         <Link href="/" className="flex items-center" aria-label="NSM Technologies home" onClick={() => setPanel(null)}>
           <Lockup className="h-11 w-auto md:h-14" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           <NavButton id="services" open={panel} onOpen={toggle} label="Services" />
           <NavButton id="industries" open={panel} onOpen={toggle} label="Industries" />
           <NavButton id="solutions" open={panel} onOpen={toggle} label="Solutions" />
+          <Link href="/products/agentguard" className="px-3.5 py-2.5 text-base text-white/85 hover:text-white" onMouseEnter={() => setPanel(null)} onClick={() => setPanel(null)}>AgentGuard</Link>
           <NavButton id="tools" open={panel} onOpen={toggle} label="AI Readiness" />
           <NavButton id="company" open={panel} onOpen={toggle} label="Company" />
         </nav>
@@ -75,7 +98,7 @@ export function Header() {
             Book a call
           </Link>
           <button
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 xl:hidden"
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => {
@@ -96,8 +119,8 @@ export function Header() {
       </div>
 
       {panel && (
-        <div className="hidden border-t border-white/10 bg-white text-ink lg:block" onMouseEnter={() => setPanel(panel)}>
-          <div className="mx-auto grid max-w-site gap-10 px-8 py-10 lg:grid-cols-[180px_1fr_280px]">
+        <div id={`mega-${panel}`} data-lenis-prevent className="hidden max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-white/10 bg-white text-ink xl:block" onMouseEnter={() => setPanel(panel)}>
+          <div className="mx-auto grid max-w-site gap-10 px-8 py-10 xl:grid-cols-[180px_1fr_280px]">
             <MegaIntro panel={panel} />
             <MegaLinks panel={panel} onNavigate={() => setPanel(null)} />
             <MegaFeature panel={panel} onNavigate={() => setPanel(null)} />
@@ -106,7 +129,8 @@ export function Header() {
       )}
 
       {mobile && (
-        <div className="min-h-[calc(100svh-72px)] overflow-y-auto border-t border-white/10 bg-black px-5 py-6 lg:hidden">
+        <div data-lenis-prevent className="h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain md:h-[calc(100dvh-80px)] border-t border-white/10 bg-black px-5 py-6 xl:hidden">
+          <Link className="block border-b border-white/20 py-4 text-xl" href="/products/agentguard" onClick={() => setMobile(false)}>NSM AgentGuard</Link>
           <MobileGroup title="Services" href="/services" onNavigate={() => setMobile(false)}>
             {services.map((service) => (
               <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setMobile(false)} className="block py-2 text-white/80">
@@ -190,7 +214,7 @@ function MegaIntro({ panel }: { panel: Panel }) {
   };
   const item = copy[panel];
   return (
-    <div id={`mega-${panel}`}>
+    <div>
       <p className="kicker text-accent">{item.kicker}</p>
       <p className="mt-4 text-[16px] leading-snug text-black/70">{item.text}</p>
       <Link href={item.href} className="mt-6 inline-flex text-[15px] font-medium text-black">
@@ -346,10 +370,10 @@ function MobileGroup({
   onNavigate: () => void;
 }) {
   return (
-    <details className="border-b border-white/10 py-3">
+    <details className="group border-b border-white/10 py-3">
       <summary className="flex cursor-pointer list-none items-center justify-between text-[18px] font-medium">
         {title}
-        <span aria-hidden="true" className="text-white/70">
+        <span aria-hidden="true" className="text-white/70 group-open:rotate-45">
           +
         </span>
       </summary>

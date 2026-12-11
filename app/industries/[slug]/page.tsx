@@ -17,8 +17,8 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
   return params.then(({ slug }) => {
     const industry = getIndustry(slug);
     if (!industry) return { title: "Industry" };
-    const description = `${industry.outcome} ${industry.intro}`.replace(/\s+/g, " ").slice(0, 160);
-    return pageMeta(`/industries/${industry.slug}`, industry.title, description);
+    const description = `AI and automation for ${industry.title.toLowerCase()} from NSM Technologies. ${industry.outcome}`;
+    return pageMeta(`/industries/${industry.slug}`, `AI for ${industry.title}`, description);
   });
 }
 

@@ -15,16 +15,16 @@ import { HeroFlow } from "@/components/hero-flow";
 
 export function Hero() {
   return (
-    <section className="hero-screen dark-grid relative flex flex-col bg-black px-5 pb-4 pt-[72px] text-white lg:justify-center lg:px-12 lg:pb-8 lg:pt-20">
+    <section className="hero-screen dark-grid relative flex flex-col bg-black px-5 pb-4 pt-[88px] md:pt-24 text-white lg:justify-center lg:px-12 lg:pb-8 lg:pt-20">
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-stretch justify-start gap-4 lg:flex-row lg:items-center lg:justify-center lg:gap-10">
         <div className="w-full shrink-0 lg:w-[42%]">
-          <Reveal as="h1" className="max-w-[14ch] text-[clamp(44px,5vw,84px)] font-medium leading-[1.02] tracking-tight" immediate>
+          <Reveal as="h1" className="max-w-[14ch] text-[clamp(36px,11vw,44px)] lg:text-[clamp(44px,5vw,84px)] font-medium leading-[1.02] tracking-tight" immediate>
             Solve the operational work that costs you most.
           </Reveal>
           <p className="mt-5 max-w-xl text-[18px] leading-snug text-white/85">
             NSM’s architects build the AI system, ship it fast, and show the payback in hours and cost.
           </p>
-          <div className="mt-5 flex flex-nowrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link className="pill" href="/assess">
               Assess your business
             </Link>
@@ -36,7 +36,7 @@ export function Hero() {
             A working proof in 2–3 weeks. You own what we build.
           </p>
         </div>
-        <div className="lift min-h-0 w-full flex-1 overflow-hidden rounded-[28px] lg:h-[60vh] lg:w-[56%] lg:flex-none">
+        <div className="lift min-h-[160px] w-full flex-1 overflow-hidden rounded-[28px] lg:h-[60vh] lg:w-[56%] lg:flex-none">
           <HeroFlow />
         </div>
       </div>
@@ -121,7 +121,7 @@ export function ServiceGrid() {
               />
               <div className="p-8 md:p-10">
                 <p className="kicker text-black/70">0{index + 1}</p>
-                <h3 className="mt-4 text-[40px] font-medium tracking-tight md:text-[52px]">{category.title}</h3>
+                <h3 className="mt-4 text-[clamp(32px,5vw,52px)] font-medium tracking-tight">{category.title}</h3>
                 <p className="mt-3 max-w-md text-[17px] text-black/65">{category.blurb}</p>
               <ul className="mt-8 flex flex-wrap gap-2">
                 {servicesIn(category.id).map((service) => (
@@ -150,7 +150,7 @@ export function CaseStrip() {
   useEffect(() => {
     const root = pin.current;
     const row = track.current;
-    if (!root || !row || reduced || window.innerWidth < 768) return;
+    if (!root || !row || reduced) return;
     let ctx: { revert: () => void } | undefined;
     let cancelled = false;
     (async () => {
@@ -158,7 +158,9 @@ export function CaseStrip() {
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
-      ctx = gsap.context(() => {
+      const media = gsap.matchMedia();
+      ctx = media;
+      media.add("(min-width: 768px)", () => {
         const distance = () => row.scrollWidth - window.innerWidth + 48;
         gsap.to(row, {
           x: () => -distance(),
@@ -191,12 +193,12 @@ export function CaseStrip() {
           View all
         </Link>
       </div>
-      <div className="flex gap-4 overflow-x-auto px-5 pb-16 md:hidden">
+      <div className="flex gap-4 overflow-x-auto px-5 pb-16 md:hidden motion-reduce:md:flex">
         {featured.map((item, index) => (
           <CaseCard key={item.id} index={index} id={item.id} title={item.title} impact={item.impact} text={item.solution} href={`/solutions#${item.id}`} />
         ))}
       </div>
-      <div ref={pin} className="hidden h-screen items-center overflow-hidden md:flex">
+      <div ref={pin} className="hidden h-screen items-center overflow-hidden md:flex motion-reduce:md:hidden">
         <div ref={track} className="flex gap-5 pl-8">
           {featured.map((item, index) => (
             <CaseCard key={item.id} index={index} id={item.id} title={item.title} impact={item.impact} text={item.solution} href={`/solutions#${item.id}`} />

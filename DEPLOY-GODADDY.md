@@ -38,7 +38,7 @@ Passenger sets `PORT`. `server.js` listens on that port. Do not hard-code 3000.
 
 1. Point the domain's A record (and `www` if you use it) at the hosting IP from GoDaddy.
 2. In cPanel, run **SSL/TLS** or AutoSSL for `nsmtechnologies.com` and `www`.
-3. After HTTPS works, open `https://nsmtechnologies.com/robots.txt`. It should allow crawling and list the sitemap. A staging copy should keep `SITE_INDEXABLE` unset so robots disallow everything.
+3. After HTTPS works, open `https://nsmtechnologies.com/robots.txt`. It should allow crawling and list the sitemap. Only nsmtechnologies.com and www.nsmtechnologies.com allow indexing by default. Other hosts stay blocked even when SITE_INDEXABLE is true. Use SITE_INDEXABLE=false to pause indexing on production. Ensure the proxy preserves the public Host header.
 
 ## 4. Resend (email alerts)
 

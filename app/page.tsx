@@ -1,3 +1,4 @@
+import { AgentGuardSpotlight } from "@/components/agentguard";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import {
@@ -15,7 +16,7 @@ import {
 
 export const metadata: Metadata = pageMeta(
   "/",
-  "NSM Technologies",
+  "AI Strategy, Workflow Automation & AI Agents | NSM Technologies",
   "AI strategy, workflow automation, custom AI agents and RAG, and systems integration for growing businesses.",
 );
 
@@ -26,6 +27,7 @@ export default function HomePage() {
       <Marquee />
       <Stats />
       <ServiceGrid />
+      <AgentGuardSpotlight />
       <CaseStrip />
       <QuickCheck />
       <Process />

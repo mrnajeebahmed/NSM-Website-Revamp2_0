@@ -1,3 +1,4 @@
+import { ServiceSchema } from "@/components/service-schema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,7 +24,7 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
   return params.then(({ slug }) => {
     const service = getService(slug);
     if (!service) return { title: "Service" };
-    const description = `${service.outcome} ${service.deliverable} Typical timeline: ${service.timeline}`.slice(0, 160);
+    const description = `${service.outcome} ${service.timeline}`;
     return pageMeta(`/services/${service.slug}`, service.title, description);
   });
 }
@@ -38,6 +39,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <ServiceSchema path={`/services/${service.slug}`} name={service.title} description={service.intro} />
       <PageHero eyebrow="Service" title={service.title} lede={service.outcome} />
       <article className="bg-white text-ink">
         <div className="site grid gap-12 py-16 md:grid-cols-[1.3fr_0.7fr] md:py-24">

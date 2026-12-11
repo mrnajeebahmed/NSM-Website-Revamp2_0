@@ -49,7 +49,7 @@ export function RoiTool({ onProject }: { onProject: () => void }) {
         <p id="eff-l" className="text-[14px] text-black/70">
           Share of that time automation can realistically reclaim
         </p>
-        <div className="mt-3 grid grid-cols-3 gap-2" role="group" aria-labelledby="eff-l">
+        <div className="mt-3 grid gap-2 sm:grid-cols-3" role="group" aria-labelledby="eff-l">
           {(Object.keys(efficiencies) as Efficiency[]).map((key) => (
             <button
               key={key}
