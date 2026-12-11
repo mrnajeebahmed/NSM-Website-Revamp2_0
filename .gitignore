@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+data
+*.zip
+.DS_Store
+*.log
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Local secrets. Keep the sample file.
+.env*
+!.env.example
