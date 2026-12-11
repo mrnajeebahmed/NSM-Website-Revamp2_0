@@ -88,7 +88,6 @@ export function Header() {
           <NavButton id="services" open={panel} onOpen={toggle} label="Services" />
           <NavButton id="industries" open={panel} onOpen={toggle} label="Industries" />
           <NavButton id="solutions" open={panel} onOpen={toggle} label="Solutions" />
-          <Link href="/products/agentguard" className="px-3.5 py-2.5 text-base text-white/85 hover:text-white" onMouseEnter={() => setPanel(null)} onClick={() => setPanel(null)}>AgentGuard</Link>
           <NavButton id="tools" open={panel} onOpen={toggle} label="AI Readiness" />
           <NavButton id="company" open={panel} onOpen={toggle} label="Company" />
         </nav>
@@ -130,7 +129,6 @@ export function Header() {
 
       {mobile && (
         <div data-lenis-prevent className="h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain md:h-[calc(100dvh-80px)] border-t border-white/10 bg-black px-5 py-6 xl:hidden">
-          <Link className="block border-b border-white/20 py-4 text-xl" href="/products/agentguard" onClick={() => setMobile(false)}>NSM AgentGuard</Link>
           <MobileGroup title="Services" href="/services" onNavigate={() => setMobile(false)}>
             {services.map((service) => (
               <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setMobile(false)} className="block py-2 text-white/80">
@@ -146,6 +144,9 @@ export function Header() {
             ))}
           </MobileGroup>
           <MobileGroup title="Solutions" href="/solutions" onNavigate={() => setMobile(false)}>
+            <Link href="/products/agentguard" onClick={() => setMobile(false)} className="block py-2 text-white/80">
+              NSM AgentGuard
+            </Link>
             {solutions.slice(0, 4).map((solution) => (
               <Link key={solution.id} href={`/solutions#${solution.id}`} onClick={() => setMobile(false)} className="block py-2 text-white/80">
                 {solution.title}
@@ -281,6 +282,11 @@ function MegaLinks({ panel, onNavigate }: { panel: Panel; onNavigate: () => void
               </li>
             ))}
           </ul>
+          <p className="kicker mt-6 text-black/70">Products</p>
+          <Link href="/products/agentguard" onClick={onNavigate} className="mt-3 block rounded-2xl border border-black/10 px-3 py-2">
+            <span className="block font-medium">NSM AgentGuard</span>
+            <span className="text-[14px] text-black/70">AI agent governance and interactive demos</span>
+          </Link>
         </div>
         <div>
           <p className="kicker text-black/70">Popular</p>
