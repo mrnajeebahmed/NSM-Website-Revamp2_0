@@ -127,9 +127,10 @@ export function ContactForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
     );
   }
 
-  const field = dark
-    ? "w-full rounded-full border border-white/20 bg-transparent px-5 py-3 text-[16px] text-white placeholder:text-white/70"
-    : "w-full rounded-full border border-black/15 bg-white px-5 py-3 text-[16px] text-ink";
+  const fieldColors = dark
+    ? "border-white/20 bg-transparent text-[16px] text-white placeholder:text-white/70"
+    : "border-black/15 bg-white text-[16px] text-ink";
+  const field = `${fieldColors} w-full rounded-full border px-5 py-3`;
   const label = dark ? "text-[13px] font-medium text-white/80" : "text-[13px] font-medium text-black/70";
 
   function set<K extends keyof Values>(key: K, value: string) {
@@ -196,7 +197,7 @@ export function ContactForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
           What workflow or challenge would you like to discuss? *
         </label>
         <textarea
-          className={`${field} mt-2 min-h-[140px] rounded-[28px]`}
+          className={`${fieldColors} mt-2 min-h-[140px] w-full rounded-[28px] border px-6 py-5`}
           id="summary"
           name="summary"
           maxLength={2000}
