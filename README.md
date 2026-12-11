@@ -32,6 +32,10 @@ npm start
 
 The dev server is [http://localhost:3000](http://localhost:3000).
 
+## Request limits
+
+With DATABASE_URL set, apply migrations/002_rate_limits.sql once before deploying. Grant the app SELECT, INSERT and DELETE on request_hits. Both routes use a rolling 15-minute window per hashed client address, allowing 5 lead attempts and 40 chat requests independently. Configure the hosting proxy to overwrite X-Forwarded-For. Without PostgreSQL or during database errors, limits run separately in each process and reset on restart.
+
 ## GoDaddy package
 
 Shared PHP hosting cannot run this app. Use a plan with cPanel **Setup Node.js App** (Passenger) and Node 20 or newer. Full steps are in [DEPLOY-GODADDY.md](DEPLOY-GODADDY.md).
@@ -58,5 +62,4 @@ Do not commit the zip, `.next`, or `node_modules`.
 ## Open items
 
 - Tighten the content security policy. `script-src` currently allows `'unsafe-inline'`, which is weaker if a page is ever injected with HTML.
-- Rate limits for `/api/lead` and `/api/chat` live in process memory. They reset on restart and are not shared across instances. Make them persistent.
 - A lawyer still needs to review the privacy and terms pages.

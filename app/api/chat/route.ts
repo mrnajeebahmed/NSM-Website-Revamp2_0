@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Send a message to start." }, { status: 400 });
   }
   const ip = clientIp(request.headers.get("x-forwarded-for"));
-  if (rateLimited(`chat:${ip}`, 40)) {
+  if (await rateLimited(`chat:${ip}`, 40)) {
     return NextResponse.json(
       { error: "You've sent quite a few messages. Give it a few minutes, or book a strategy call." },
       { status: 429 },
