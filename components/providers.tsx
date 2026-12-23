@@ -97,7 +97,7 @@ export function Providers({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) return;
     const onMove = (event: PointerEvent) => {
       const card = (event.target as HTMLElement | null)?.closest?.(".spotlight");
       if (!card) return;

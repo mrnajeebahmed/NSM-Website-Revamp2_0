@@ -124,7 +124,7 @@ footer li a {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .lift:hover {
     transform: translateY(-8px);
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(59, 130, 246, 0.45);
@@ -162,7 +162,7 @@ footer li a {
   z-index: 1;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .spotlight:hover::before {
     opacity: 1;
   }
@@ -177,9 +177,6 @@ footer li a {
   .spotlight::before {
     transition: none;
   }
-  .lift:hover,
-  .lift:hover img,
-  .lift:hover .photo,
   .pill:hover::after {
     transform: none;
   }
@@ -235,7 +232,7 @@ footer li a {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .pill:hover {
     background: #1e3a8a;
     color: #fff;

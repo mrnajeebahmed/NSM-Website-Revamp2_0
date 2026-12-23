@@ -14,7 +14,7 @@ Keep every visitor tool: AI Readiness, the project decision engine, the ROI calc
 - The home hero fills the viewport (`100svh` / `100dvh`).
 - Call-to-action labels stay on one line at mobile and tablet widths. Use `white-space: nowrap` and do not shrink the label onto two lines.
 - Desktop navigation stays about 72–80px tall, with 15–16px links and a lockup large enough to read at a glance. Body text stays in the 16–18px range. Do not shrink the scale back down on wide layouts.
-- Images and image cards lift slightly on hover (`translateY(-8px)`), with a soft shadow and a `#3B82F6` edge. Inner photos may scale to about 1.02 inside an overflow-hidden frame. Honor `prefers-reduced-motion`. On touch, skip the lift or use only a light active state.
+- Images and image cards lift slightly on hover (`translateY(-8px)`), with a soft shadow and a `#3B82F6` edge. Inner photos may scale to about 1.02 inside an overflow-hidden frame. `prefers-reduced-motion` removes the transition only. The lifted position still applies, including when Windows has animation effects turned off. On a device with no fine pointer, skip the lift or use only a light active state. Gate the hover rule with `any-hover` and `any-pointer`, so a mouse on a touchscreen laptop still lifts.
 
 ## Secrets and generated files
 
